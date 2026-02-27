@@ -1,0 +1,43 @@
+Handle the normal alert and prompt alert in this page.
+
+Output:
+
+package webpractice;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AlertsAssignmet {
+
+	public static void main(String[] args) throws InterruptedException {
+		
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://www.tutorialspoint.com/selenium/practice/alerts.php");
+		driver.manage().window().maximize();
+		
+		Thread.sleep(2000);
+		
+		WebElement Alert = driver.findElement(By.cssSelector("button[onclick='showAlert()']"));
+		Alert.click();
+		Thread.sleep(2000);
+		Alert popup = driver.switchTo().alert();
+		popup.accept();
+		
+		Thread.sleep(5000);
+		
+		WebElement Clickme = driver.findElement(By.cssSelector("button[onclick='myPromp()']"));
+		Clickme.click();
+		Thread.sleep(2000);
+		
+		Alert newpopup = driver.switchTo().alert();
+		newpopup.sendKeys("Rathish");
+		System.out.println(newpopup.getText());
+		Thread.sleep(2000);
+		newpopup.accept();
+		
+	}
+
+}
